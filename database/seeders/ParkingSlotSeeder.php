@@ -2,27 +2,29 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\ParkingSlot;
+use Illuminate\Database\Seeder;
 
 class ParkingSlotSeeder extends Seeder
 {
     public function run(): void
     {
-        $slots = [];
-
-        for ($i = 1; $i <= 20; $i++) {
-            $slots[] = [
-                'slot_number' => 'A' . str_pad($i, 3, '0', STR_PAD_LEFT),
-                'slot_type' => 'Car',
-                'status' => 'Available',
-            ];
-        }
+        $slots = [
+            ['slot_number' => 'A01', 'slot_type' => 'Car'],
+            ['slot_number' => 'A02', 'slot_type' => 'Car'],
+            ['slot_number' => 'A03', 'slot_type' => 'Car'],
+            ['slot_number' => 'M01', 'slot_type' => 'Motorcycle'],
+            ['slot_number' => 'M02', 'slot_type' => 'Motorcycle'],
+            ['slot_number' => 'V01', 'slot_type' => 'Van'],
+        ];
 
         foreach ($slots as $slot) {
             ParkingSlot::firstOrCreate(
                 ['slot_number' => $slot['slot_number']],
-                $slot
+                [
+                    'slot_type' => $slot['slot_type'],
+                    'status' => 'Available',
+                ]
             );
         }
     }
