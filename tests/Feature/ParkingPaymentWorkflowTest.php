@@ -20,9 +20,6 @@ class ParkingPaymentWorkflowTest extends TestCase
     {
         parent::setUp();
 
-        /*
-         * Build the workflow tables needed by these SQLite tests.
-         */
         Schema::dropIfExists('payments');
         Schema::dropIfExists('parking_records');
         Schema::dropIfExists('vehicles');
@@ -174,12 +171,53 @@ class ParkingPaymentWorkflowTest extends TestCase
 
         $response = $this->actingAs($user)->post('/payments', [
             'parking_record_id' => $record->id,
-            'payment_method' => 'GCash',
+            'payment_method' => 'Cash',
         ]);
 
         $response->assertSessionHasErrors('parking_record_id');
 
         $this->assertDatabaseCount('payments', 1);
+    }
+
+    public function test_non_cash_payment_methods_are_rejected(): void
+    {
+        $user = User::factory()->create([
+            'role' => 'Admin',
+        ]);
+
+        $slot = ParkingSlot::create([
+            'slot_number' => 'TEST-04',
+            'slot_type' => 'Car',
+            'status' => 'Available',
+        ]);
+
+        $vehicle = Vehicle::create([
+            'plate_number' => 'TEST999',
+            'owner_name' => 'Test Owner',
+            'vehicle_type' => 'Car',
+        ]);
+
+        $record = ParkingRecord::create([
+            'vehicle_id' => $vehicle->id,
+            'parking_slot_id' => $slot->id,
+            'entry_time' => now()->subHour(),
+            'exit_time' => now(),
+            'parking_fee' => 20,
+            'status' => 'Completed',
+        ]);
+
+        foreach (['GCash', 'Card'] as $method) {
+            $response = $this->actingAs($user)->post('/payments', [
+                'parking_record_id' => $record->id,
+                'payment_method' => $method,
+            ]);
+
+            $response->assertSessionHasErrors('payment_method');
+        }
+
+        $this->assertDatabaseMissing('payments', [
+            'parking_record_id' => $record->id,
+        ]);
     }
 
     public function test_vehicle_can_check_in_to_an_available_slot(): void

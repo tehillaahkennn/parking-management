@@ -143,7 +143,7 @@
 
     <div class="payment-form-header">
         <h3>Payment Information</h3>
-        <p>Select a completed parking record and payment method.</p>
+        <p>Select a completed parking record and confirm its cash payment.</p>
     </div>
 
     <div class="payment-form-body">
@@ -233,24 +233,10 @@
                     <select id="payment_method"
                             name="payment_method"
                             required>
-
-                        <option value="">-- Select payment method --</option>
-
                         <option value="Cash"
-                            {{ old('payment_method') == 'Cash' ? 'selected' : '' }}>
+                            {{ old('payment_method', 'Cash') == 'Cash' ? 'selected' : '' }}>
                             Cash
                         </option>
-
-                        <option value="GCash"
-                            {{ old('payment_method') == 'GCash' ? 'selected' : '' }}>
-                            GCash
-                        </option>
-
-                        <option value="Card"
-                            {{ old('payment_method') == 'Card' ? 'selected' : '' }}>
-                            Card
-                        </option>
-
                     </select>
 
                     @error('payment_method')

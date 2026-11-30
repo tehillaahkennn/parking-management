@@ -1,10 +1,10 @@
 # Parking Management System
 
-A web-based Parking Management System built with Laravel, PHP, and MySQL. The application manages vehicle entry and exit, parking slot availability, parking fees, payments, user access, audit logs, and operational reports.
+A web-based Parking Management System built with Laravel, PHP, and MySQL. The application manages vehicle entry and exit, parking slot availability, parking fees, cash payment recording, user access, audit logs, and operational reports.
 
 ## Project Overview
 
-The Parking Management System helps administrators and parking staff manage daily parking operations through a centralized web application. It records parking sessions, calculates fees, processes payments, manages vehicle information, and maintains an audit trail of important activities.
+The Parking Management System helps administrators and parking staff manage daily parking operations through a centralized web application. It records parking sessions, calculates fees, records cash payments, manages vehicle information, and maintains an audit trail of important activities.
 
 ## Technology Stack
 
@@ -20,6 +20,7 @@ The Parking Management System helps administrators and parking staff manage dail
 ## Main Features
 
 ### 1. Authentication and User Management
+
 - Login and logout
 - Protected pages for authenticated users
 - Role-based access for Admin and Parking Staff
@@ -27,12 +28,14 @@ The Parking Management System helps administrators and parking staff manage dail
 - Restrictions on unauthorized administrative access
 
 ### 2. Vehicle Management
+
 - Create, view, update, and delete vehicle records
 - Store plate number, owner name, and vehicle type
 - Search and paginate vehicle records
 - Protect vehicles with existing parking history from deletion
 
 ### 3. Parking Slot Management
+
 - Manage parking slot information
 - Track slot availability
 - Mark slots as occupied during check-in
@@ -40,6 +43,7 @@ The Parking Management System helps administrators and parking staff manage dail
 - Validate slot availability and vehicle-type compatibility
 
 ### 4. Parking Management
+
 - Register vehicle check-in
 - Record entry and exit times
 - Calculate parking fees during checkout
@@ -48,13 +52,17 @@ The Parking Management System helps administrators and parking staff manage dail
 - Update parking records and slot status within database transactions
 
 ### 5. Payment Management
-- Record payments for completed parking sessions
-- Support Cash, GCash, and Card payment methods
+
+- Record cash payments for completed parking sessions
+- Allow Cash as the only supported payment method
 - Use the calculated parking fee as the payment amount
-- Reject payment before checkout
+- Reject payment attempts before checkout
 - Prevent duplicate payments for a parking record
+- Record payment activity in the audit trail
+- Do not provide live GCash, card, or external payment gateway processing
 
 ### 6. Reports
+
 - Parking activity report
 - Payment report
 - Date-range filtering
@@ -62,6 +70,7 @@ The Parking Management System helps administrators and parking staff manage dail
 - Report printing, subject to verification of the final interface
 
 ### 7. Audit Trail
+
 - Record important system activities
 - Track login, logout, record changes, check-in, checkout, and payment activities
 - Store the associated user, action, description, and IP address when available
@@ -111,8 +120,6 @@ The standard parking fee calculator uses a rate of PHP 20 per hour. A separate d
 ## Installation and Setup
 
 ### 1. Clone the repository
-
-Replace the placeholder with the actual GitHub repository URL.
 
 ```bash
 git clone https://github.com/tehillaahkennn/parking-management.git
@@ -236,15 +243,14 @@ php artisan test --filter=AuditTrailTest
 
 ### Current Test Status
 
-The latest verified full test run passed:
+The latest verified parking and payment workflow test run passed:
 
-- **41 tests passed**
-- **115 assertions**
+- **10 tests passed**
 - **0 failures**
 
-The tests cover parking fee calculations, audit logging, role authorization, vehicle management, parking slot management, parking checkout, payment validation, and report filtering.
+These tests cover parking check-in, checkout, slot availability, vehicle-slot compatibility, payment validation, duplicate-payment prevention, and rejection of unsupported payment methods.
 
-Run the test suite again before submission and update these figures if the results change.
+Run the full test suite again before submission. Update this section using the actual results of that run.
 
 ## Basic User Guide
 
@@ -263,13 +269,15 @@ Run the test suite again before submission and update these figures if the resul
 3. Allow the system to calculate the parking fee.
 4. Verify that the parking record is completed and the slot is available.
 
-### Recording a Payment
+### Recording a Cash Payment
 
 1. Open the payments page.
-2. Select an eligible completed parking record.
-3. Choose Cash, GCash, or Card.
+2. Select an eligible completed parking record that has not been paid.
+3. Confirm Cash as the payment method.
 4. Submit the payment.
 5. Verify that the payment appears in the payment records.
+
+The system records cash payments. It does not process GCash or card transactions through an external payment gateway.
 
 ### Viewing Reports
 
@@ -348,7 +356,6 @@ parking-management/
 | Cordero, Claudene James | Diagrams, testing, and quality assurance |
 
 Update the responsibilities to reflect each member's actual contribution.
-
 
 ## Repository
 

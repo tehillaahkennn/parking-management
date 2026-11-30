@@ -51,7 +51,7 @@ class PaymentController extends Controller
     {
         $validated = $request->validate([
             'parking_record_id' => 'required|integer|exists:parking_records,id',
-            'payment_method' => 'required|in:Cash,GCash,Card',
+            'payment_method' => 'required|in:Cash',
         ]);
 
         DB::transaction(function () use ($validated, $request) {
