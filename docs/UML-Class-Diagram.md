@@ -1,6 +1,5 @@
-﻿# UML Class Diagram — Parking Management System
-
-## Parking Fee Strategy
+﻿
+# UML Class Diagram
 
 ```mermaid
 classDiagram
@@ -24,25 +23,27 @@ classDiagram
     }
 
     class DiscountedParkingFeeCalculator {
-        +__construct(hourlyRate: int)
+        +__construct(hourlyRate: int = 15)
         +calculate(minutes: int) int
+    }
+
+    class ParkingRecordController {
+        -feeCalculator: ParkingFeeStrategy
+        +__construct(feeCalculator: ParkingFeeStrategy)
+        +store()
+        +checkout()
+    }
+
+    class AppServiceProvider {
+        +register()
+        +boot()
     }
 
     ParkingFeeStrategy <|.. AbstractParkingFeeStrategy
     AbstractParkingFeeStrategy <|-- ParkingFeeCalculator
     AbstractParkingFeeStrategy <|-- DiscountedParkingFeeCalculator
+
+    ParkingRecordController ..> ParkingFeeStrategy : depends on
+    AppServiceProvider ..> ParkingFeeStrategy : binds
+    AppServiceProvider ..> ParkingFeeCalculator : registers
 ```
-
-## OOP Principles Demonstrated
-
-- **Abstraction:** `ParkingFeeStrategy` defines the fee calculation contract.
-- **Inheritance:** `ParkingFeeCalculator` and `DiscountedParkingFeeCalculator` extend `AbstractParkingFeeStrategy`.
-- **Encapsulation:** `hourlyRate` is private in the abstract strategy.
-- **Polymorphism:** Different fee calculators implement `calculate()` using their respective fee rules.
-
-## Implementation Files
-
-- `app/Contracts/ParkingFeeStrategy.php`
-- `app/Services/Fees/AbstractParkingFeeStrategy.php`
-- `app/Services/ParkingFeeCalculator.php`
-- `app/Services/Fees/DiscountedParkingFeeCalculator.php`
